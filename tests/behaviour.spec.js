@@ -3,12 +3,14 @@ const { test, expect } = require('@playwright/test');
 const { SUBJECT, MOBILE, open, chromeAccessibleName } = require('./helpers');
 
 test.describe('submission countdown', () => {
-  // Deadline: end of November 30, 2026, Anywhere on Earth (2026-12-01T11:59:59Z).
+  // Deadline: end of December 7, 2026, Anywhere on Earth (2026-12-08T11:59:59Z).
+  // It was November 30 before the extension: December 1 must still be open.
   const cases = [
-    { now: '2026-11-10T12:00:00Z', num: '20', label: 'days to go' },
-    { now: '2026-11-29T12:00:00Z', num: '1', label: 'day to go' },
-    { now: '2026-11-30T12:00:00Z', num: '<1', label: 'day to go' },
-    { now: '2026-12-02T00:00:00Z', num: '0', label: 'submissions closed' },
+    { now: '2026-11-17T12:00:00Z', num: '20', label: 'days to go' },
+    { now: '2026-12-01T12:00:00Z', num: '6', label: 'days to go' },
+    { now: '2026-12-06T12:00:00Z', num: '1', label: 'day to go' },
+    { now: '2026-12-07T12:00:00Z', num: '<1', label: 'day to go' },
+    { now: '2026-12-09T00:00:00Z', num: '0', label: 'submissions closed' },
   ];
   for (const { now, num, label } of cases) {
     test(`at ${now} shows "${num} ${label}"`, async ({ page }) => {
@@ -24,6 +26,7 @@ test.describe('submission countdown', () => {
 test.describe('timeline status', () => {
   const cases = [
     { now: '2026-11-10T12:00:00Z', statuses: ['Next up', 'Upcoming', 'Upcoming'] },
+    { now: '2026-12-01T12:00:00Z', statuses: ['Next up', 'Upcoming', 'Upcoming'] },
     { now: '2027-01-10T12:00:00Z', statuses: ['Passed', 'Passed', 'Next up'] },
     { now: '2027-03-01T12:00:00Z', statuses: ['Passed', 'Passed', 'Passed'] },
   ];

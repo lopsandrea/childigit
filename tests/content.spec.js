@@ -46,7 +46,7 @@ test('lists the six topics of interest', async ({ page }) => {
 test('shows the important dates', async ({ page }) => {
   await expect(page.locator('.tl-date')).toHaveCount(3);
   const datetimes = await page.locator('.tl-date').evaluateAll((els) => els.map((el) => el.getAttribute('datetime')));
-  expect(datetimes).toEqual(['2026-11-30', '2026-12-15', '2027-02-08']);
+  expect(datetimes).toEqual(['2026-12-07', '2026-12-15', '2027-02-08']);
   await expect(page.locator('.tl-item h3')).toHaveText(['Submission Deadline', 'Notification of Acceptance', 'Workshop Day']);
 });
 
@@ -109,6 +109,8 @@ test('lists the Technical Program Committee with name and affiliation only', asy
     'Livia Marini',
     'Sara Rigazio',
     'Lavinia Vizzoni',
+    'Nicoletta Patti',
+    'Andrea Del Forno',
   ]);
   await expect(page.locator('#tpc .committee-aff')).toHaveText([
     'IMT Lucca / University of Bari “Aldo Moro”',
@@ -123,6 +125,8 @@ test('lists the Technical Program Committee with name and affiliation only', asy
     'Fondazione Bruno Kessler',
     'University of Palermo',
     'University of Pisa',
+    'Sant’Anna School of Advanced Studies',
+    'University of Siena',
   ]);
   await expect(page.locator('#tpc .placeholder')).toHaveCount(0);
 });
@@ -136,7 +140,7 @@ test('the call opens with body-size text and the deadline stands out in red', as
   const sizes = await paragraphs.evaluateAll((ps) => ps.map((p) => getComputedStyle(p).fontSize));
   expect(new Set(sizes).size).toBe(1);
   const deadline = page.locator('.glance-list .is-deadline dd');
-  await expect(deadline).toHaveText('November 30, 2026');
+  await expect(deadline).toHaveText('December 7, 2026');
   const [r, g, b] = (await deadline.evaluate((el) => getComputedStyle(el).color)).match(/\d+/g).map(Number);
   expect(r).toBeGreaterThan(150);
   expect(r).toBeGreaterThan(g * 2.5);
